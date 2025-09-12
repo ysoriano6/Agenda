@@ -28,8 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
-            dataGridView1 = new DataGridView();
+            dgvDatos = new DataGridView();
             Column1 = new DataGridViewTextBoxColumn();
             Column2 = new DataGridViewTextBoxColumn();
             Column3 = new DataGridViewTextBoxColumn();
@@ -39,28 +38,32 @@
             menuStrip1 = new MenuStrip();
             archivoToolStripMenuItem = new ToolStripMenuItem();
             guarToolStripMenuItem = new ToolStripMenuItem();
-            cargarToolStripMenuItem = new ToolStripMenuItem();
+            guardarCopiaToolStripMenuItem = new ToolStripMenuItem();
+            borrarAgendaToolStripMenuItem = new ToolStripMenuItem();
             statusStrip1 = new StatusStrip();
             toolStripStatusLabel1 = new ToolStripStatusLabel();
             toolStripStatusLabel2 = new ToolStripStatusLabel();
-            toolStripSplitButton1 = new ToolStripSplitButton();
+            toolStripSplitBtnAutoguardado = new ToolStripSplitButton();
             noToolStripMenuItem = new ToolStripMenuItem();
             sIToolStripMenuItem = new ToolStripMenuItem();
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+            toolStripStatusLabel3 = new ToolStripStatusLabel();
+            sfdBDJson = new SaveFileDialog();
+            ofdBDJson = new OpenFileDialog();
+            ((System.ComponentModel.ISupportInitialize)dgvDatos).BeginInit();
             menuStrip1.SuspendLayout();
             statusStrip1.SuspendLayout();
             SuspendLayout();
             // 
-            // dataGridView1
+            // dgvDatos
             // 
-            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridView1.Columns.AddRange(new DataGridViewColumn[] { Column1, Column2, Column3, Column6, Column4, Column5 });
-            dataGridView1.Dock = DockStyle.Fill;
-            dataGridView1.Location = new Point(0, 24);
-            dataGridView1.Name = "dataGridView1";
-            dataGridView1.Size = new Size(893, 426);
-            dataGridView1.TabIndex = 0;
-            dataGridView1.CellValueChanged += dataGridView1_CellValueChanged;
+            dgvDatos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvDatos.Columns.AddRange(new DataGridViewColumn[] { Column1, Column2, Column3, Column6, Column4, Column5 });
+            dgvDatos.Dock = DockStyle.Fill;
+            dgvDatos.Location = new Point(0, 24);
+            dgvDatos.Name = "dgvDatos";
+            dgvDatos.Size = new Size(893, 426);
+            dgvDatos.TabIndex = 0;
+            dgvDatos.CellValueChanged += dataGridView1_CellValueChanged;
             // 
             // Column1
             // 
@@ -108,7 +111,7 @@
             // 
             // archivoToolStripMenuItem
             // 
-            archivoToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { guarToolStripMenuItem, cargarToolStripMenuItem });
+            archivoToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { guarToolStripMenuItem, guardarCopiaToolStripMenuItem, borrarAgendaToolStripMenuItem });
             archivoToolStripMenuItem.Name = "archivoToolStripMenuItem";
             archivoToolStripMenuItem.Size = new Size(60, 20);
             archivoToolStripMenuItem.Text = "&Archivo";
@@ -116,19 +119,27 @@
             // guarToolStripMenuItem
             // 
             guarToolStripMenuItem.Name = "guarToolStripMenuItem";
-            guarToolStripMenuItem.Size = new Size(116, 22);
+            guarToolStripMenuItem.Size = new Size(180, 22);
             guarToolStripMenuItem.Text = "&Guardar";
             guarToolStripMenuItem.Click += guarToolStripMenuItem_Click;
             // 
-            // cargarToolStripMenuItem
+            // guardarCopiaToolStripMenuItem
             // 
-            cargarToolStripMenuItem.Name = "cargarToolStripMenuItem";
-            cargarToolStripMenuItem.Size = new Size(116, 22);
-            cargarToolStripMenuItem.Text = "&Cargar";
+            guardarCopiaToolStripMenuItem.Name = "guardarCopiaToolStripMenuItem";
+            guardarCopiaToolStripMenuItem.Size = new Size(180, 22);
+            guardarCopiaToolStripMenuItem.Text = "G&uardar copia";
+            guardarCopiaToolStripMenuItem.Click += guardarCopiaToolStripMenuItem_Click;
+            // 
+            // borrarAgendaToolStripMenuItem
+            // 
+            borrarAgendaToolStripMenuItem.Name = "borrarAgendaToolStripMenuItem";
+            borrarAgendaToolStripMenuItem.Size = new Size(180, 22);
+            borrarAgendaToolStripMenuItem.Text = "&Borrar agenda";
+            borrarAgendaToolStripMenuItem.Click += borrarAgendaToolStripMenuItem_Click;
             // 
             // statusStrip1
             // 
-            statusStrip1.Items.AddRange(new ToolStripItem[] { toolStripStatusLabel1, toolStripStatusLabel2, toolStripSplitButton1 });
+            statusStrip1.Items.AddRange(new ToolStripItem[] { toolStripStatusLabel1, toolStripStatusLabel2, toolStripSplitBtnAutoguardado, toolStripStatusLabel3 });
             statusStrip1.Location = new Point(0, 428);
             statusStrip1.Name = "statusStrip1";
             statusStrip1.Size = new Size(893, 22);
@@ -146,27 +157,39 @@
             toolStripStatusLabel2.Size = new Size(84, 17);
             toolStripStatusLabel2.Text = "Autoguardado";
             // 
-            // toolStripSplitButton1
+            // toolStripSplitBtnAutoguardado
             // 
-            toolStripSplitButton1.DisplayStyle = ToolStripItemDisplayStyle.Image;
-            toolStripSplitButton1.DropDownItems.AddRange(new ToolStripItem[] { noToolStripMenuItem, sIToolStripMenuItem });
-            toolStripSplitButton1.Image = (Image)resources.GetObject("toolStripSplitButton1.Image");
-            toolStripSplitButton1.ImageTransparentColor = Color.MediumAquamarine;
-            toolStripSplitButton1.Name = "toolStripSplitButton1";
-            toolStripSplitButton1.Size = new Size(32, 20);
-            toolStripSplitButton1.Text = "toolStripSplitButton1";
+            toolStripSplitBtnAutoguardado.DisplayStyle = ToolStripItemDisplayStyle.Image;
+            toolStripSplitBtnAutoguardado.DropDownItems.AddRange(new ToolStripItem[] { noToolStripMenuItem, sIToolStripMenuItem });
+            toolStripSplitBtnAutoguardado.Image = Properties.Resources.checkMarkTrue;
+            toolStripSplitBtnAutoguardado.ImageTransparentColor = Color.MediumAquamarine;
+            toolStripSplitBtnAutoguardado.Name = "toolStripSplitBtnAutoguardado";
+            toolStripSplitBtnAutoguardado.Size = new Size(32, 20);
+            toolStripSplitBtnAutoguardado.Text = "toolStripSplitButton1";
             // 
             // noToolStripMenuItem
             // 
             noToolStripMenuItem.Name = "noToolStripMenuItem";
-            noToolStripMenuItem.Size = new Size(180, 22);
+            noToolStripMenuItem.Size = new Size(90, 22);
             noToolStripMenuItem.Text = "No";
+            noToolStripMenuItem.Click += noToolStripMenuItem_Click;
             // 
             // sIToolStripMenuItem
             // 
             sIToolStripMenuItem.Name = "sIToolStripMenuItem";
-            sIToolStripMenuItem.Size = new Size(180, 22);
+            sIToolStripMenuItem.Size = new Size(90, 22);
             sIToolStripMenuItem.Text = "Si";
+            sIToolStripMenuItem.Click += sIToolStripMenuItem_Click;
+            // 
+            // toolStripStatusLabel3
+            // 
+            toolStripStatusLabel3.Name = "toolStripStatusLabel3";
+            toolStripStatusLabel3.Size = new Size(124, 17);
+            toolStripStatusLabel3.Text = "Autoguardado exitoso";
+            // 
+            // ofdBDJson
+            // 
+            ofdBDJson.FileName = "ofdBDJson";
             // 
             // Form1
             // 
@@ -174,13 +197,13 @@
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(893, 450);
             Controls.Add(statusStrip1);
-            Controls.Add(dataGridView1);
+            Controls.Add(dgvDatos);
             Controls.Add(menuStrip1);
             MainMenuStrip = menuStrip1;
             Name = "Form1";
             Text = "Form1";
             Load += Form1_Load;
-            ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvDatos).EndInit();
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();
             statusStrip1.ResumeLayout(false);
@@ -191,7 +214,7 @@
 
         #endregion
 
-        private DataGridView dataGridView1;
+        private DataGridView dgvDatos;
         private MenuStrip menuStrip1;
         private ToolStripMenuItem archivoToolStripMenuItem;
         private ToolStripMenuItem guarToolStripMenuItem;
@@ -201,12 +224,16 @@
         private DataGridViewTextBoxColumn Column6;
         private DataGridViewTextBoxColumn Column4;
         private DataGridViewTextBoxColumn Column5;
-        private ToolStripMenuItem cargarToolStripMenuItem;
         private StatusStrip statusStrip1;
         private ToolStripStatusLabel toolStripStatusLabel1;
         private ToolStripStatusLabel toolStripStatusLabel2;
-        private ToolStripSplitButton toolStripSplitButton1;
+        private ToolStripSplitButton toolStripSplitBtnAutoguardado;
         private ToolStripMenuItem noToolStripMenuItem;
         private ToolStripMenuItem sIToolStripMenuItem;
+        private SaveFileDialog sfdBDJson;
+        private OpenFileDialog ofdBDJson;
+        private ToolStripStatusLabel toolStripStatusLabel3;
+        private ToolStripMenuItem guardarCopiaToolStripMenuItem;
+        private ToolStripMenuItem borrarAgendaToolStripMenuItem;
     }
 }

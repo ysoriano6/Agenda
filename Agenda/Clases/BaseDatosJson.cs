@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Agenda.Clases
 {
-    internal class BDJson
+    internal class BaseDatosJson
     {
         //Atributos
         public List<Persona> personas { get; set; }
@@ -15,12 +15,12 @@ namespace Agenda.Clases
 
         //\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
         //Constructores
-        public BDJson()//Constructor vacio
+        public BaseDatosJson()//Constructor vacio
         {
             personas = new List<Persona>();
             UltimaActualizacion = DateTime.Now;
         }
-        public BDJson(List<Persona> personas)//Constructor con parametros
+        public BaseDatosJson(List<Persona> personas)//Constructor con parametros
         {
             this.personas = personas;
             UltimaActualizacion = DateTime.Now;

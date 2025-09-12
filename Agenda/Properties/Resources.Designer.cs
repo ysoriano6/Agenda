@@ -59,5 +59,25 @@ namespace Agenda.Properties {
                 resourceCulture = value;
             }
         }
+        
+        /// <summary>
+        ///   Busca un recurso adaptado de tipo System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap checkMarkTrue {
+            get {
+                object obj = ResourceManager.GetObject("checkMarkTrue", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Busca un recurso adaptado de tipo System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap WhatsApp_Image_2025_09_10_at_11_30_15_AM {
+            get {
+                object obj = ResourceManager.GetObject("WhatsApp Image 2025-09-10 at 11.30.15 AM", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
     }
 }
