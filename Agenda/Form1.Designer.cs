@@ -49,6 +49,7 @@
             toolStripStatusLabel3 = new ToolStripStatusLabel();
             sfdBDJson = new SaveFileDialog();
             ofdBDJson = new OpenFileDialog();
+            toolStripStatusLabel4 = new ToolStripStatusLabel();
             ((System.ComponentModel.ISupportInitialize)dgvDatos).BeginInit();
             menuStrip1.SuspendLayout();
             statusStrip1.SuspendLayout();
@@ -139,7 +140,7 @@
             // 
             // statusStrip1
             // 
-            statusStrip1.Items.AddRange(new ToolStripItem[] { toolStripStatusLabel1, toolStripStatusLabel2, toolStripSplitBtnAutoguardado, toolStripStatusLabel3 });
+            statusStrip1.Items.AddRange(new ToolStripItem[] { toolStripStatusLabel1, toolStripStatusLabel2, toolStripSplitBtnAutoguardado, toolStripStatusLabel3, toolStripStatusLabel4 });
             statusStrip1.Location = new Point(0, 428);
             statusStrip1.Name = "statusStrip1";
             statusStrip1.Size = new Size(893, 22);
@@ -191,6 +192,12 @@
             // 
             ofdBDJson.FileName = "ofdBDJson";
             // 
+            // toolStripStatusLabel4
+            // 
+            toolStripStatusLabel4.Name = "toolStripStatusLabel4";
+            toolStripStatusLabel4.Size = new Size(10, 17);
+            toolStripStatusLabel4.Text = ".";
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -235,5 +242,6 @@
         private ToolStripStatusLabel toolStripStatusLabel3;
         private ToolStripMenuItem guardarCopiaToolStripMenuItem;
         private ToolStripMenuItem borrarAgendaToolStripMenuItem;
+        private ToolStripStatusLabel toolStripStatusLabel4;
     }
 }

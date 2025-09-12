@@ -1,8 +1,9 @@
 using Agenda.Clases;
-using System.Xml;
+using Microsoft.Win32;
 using Newtonsoft.Json;
-using Formatting = Newtonsoft.Json.Formatting;
+using System.Xml;
 using System.Xml.Serialization;
+using Formatting = Newtonsoft.Json.Formatting;
 
 namespace Agenda
 {
@@ -21,6 +22,7 @@ namespace Agenda
             var registros = JsonConvert.DeserializeObject<BaseDatosJson>(json);
             cargarRegistros(registros);
             autoGuardar = true;
+            toolStripStatusLabel4.Text = "No. registros: " + registros.TotalRegistros + "  Ultima modificacion: " + registros.UltimaActualizacion;
 
         }
 
@@ -40,6 +42,7 @@ namespace Agenda
                     var BaseDatos = CargarDatos();
                     GuardarJson(BaseDatos);
                     toolStripStatusLabel3.Text = "Autoguardado exitoso: " + DateTime.Now.ToString();
+
                 }
                 catch (Exception ex)
                 {
@@ -94,6 +97,8 @@ namespace Agenda
             };
             String json = JsonConvert.SerializeObject(lista, Caracteristicas);
             File.WriteAllText(archivoJson, json);
+            toolStripStatusLabel4.Text = "No. registros: " + lista.TotalRegistros + "  Ultima modificacion: " + lista.UltimaActualizacion;
+
         }
         //\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
         private void cargarRegistros(BaseDatosJson registros)
@@ -102,6 +107,7 @@ namespace Agenda
             foreach (var persona in registros.personas)
             {
                 dgvDatos.Rows.Add(persona.nombre, persona.apPaterno, persona.apMaterno, persona.direccion, persona.telefono, persona.correo);
+                
             }
         }
         //\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\/\
